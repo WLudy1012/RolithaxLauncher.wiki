@@ -29,4 +29,4 @@
 
 要编写自己的面板，阅读[控制台插件开发](https://github.com/WLudy1012/RolithaxLauncher/wiki/Plugin-Development)。
 
-依据：[控制台 SDK 使用契约](https://github.com/WLudy1012/rolithax-console-sdk#readme)、[Windows v1.8.6 控制台说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/windows/README.md)。
+依据：[控制台 SDK 使用契约](https://github.com/WLudy1012/rolithax-console-sdk#readme)、[Windows v1.9.2 控制台说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/windows/README.md)。

@@ -30,4 +30,4 @@
 
 仍需使用华为完整 SDK 构建 HAP、配置本地签名、安装到设备并联调。原生桥接 CI 通过，不代表完整应用已在手机上通过验收。
 
-构建步骤和工具链更新以[鸿蒙工程说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/harmony/README.md)为准；常规使用者可先选择已发布的 Android、Windows 或 Linux 客户端。
+构建步骤和工具链更新以[鸿蒙工程说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/harmony/README.md)为准；常规使用者可先选择已发布的 Android、Windows 或 Linux 客户端。

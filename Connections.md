@@ -16,12 +16,14 @@ API Key 决定可见实例与可执行操作。连接成功但列表为空时，
 
 ## 安装 Daemon 扩展插件
 
-配套插件的正式版为 [v1.2.7](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.2.7)，最低要求 **MSLX Daemon 1.7.3**，其 `MinSDKVersion` 同为 `1.7.3`。CNB 渠道同样提供 v1.2.7 的 DLL、ZIP 与各平台 Worker 包。
+配套插件的正式版为 [v1.3.0](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.3.0)，最低要求 **MSLX Daemon 1.7.3**，其 `MinSDKVersion` 同为 `1.7.3`。CNB 渠道同样提供 v1.3.0 的 DLL、ZIP 与各平台 Worker 包。
 
 1. 下载 `Rolithax.Plugin.DaemonExtensions.dll`，或解压发布 ZIP。
 2. 将 DLL 放入 **Daemon 实际数据目录**下的 `Plugins/`。
 3. 重启 Daemon，或在宿主插件管理中热加载。
 4. 刷新 WebPanel，打开独立菜单「Rolithax 中心」。
+
+宿主机任务需要 Worker。管理员可在「Rolithax 中心」下方「宿主机 Worker」卡片一键部署（插件内嵌四平台归档）：它会解压 Worker、生成本机通道配置并以 Daemon 当前账户启动（兼容模式）。任务清单仍需主机管理员在 `worker-config.json` 中登记并重启 Worker；生产环境更建议按 Worker 文档用独立低权限账户部署。配对设备规律使用插件 API 时会自动续签租约，长期闲置设备仍会到期。
 
 升级时先停止 Daemon，避免同时保留新旧程序集。保留 `PluginsData/mslx-pair/`、`PluginsData/mslx-icon/` 与 Daemon 用户数据。
 
@@ -51,4 +53,4 @@ Android 与 Windows 都支持粘贴配对原文（v1.8.5 起）。原文是以 `
 
 出现反向代理错误、HTML 登录页或证书错误时，按[连接排查顺序](https://github.com/WLudy1012/RolithaxLauncher/wiki/Troubleshooting#daemon-连接失败)处理，不要把所有错误都当作 API Key 错误。
 
-依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.2.7/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.8.6 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。
+依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.3.0/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.9.2 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。

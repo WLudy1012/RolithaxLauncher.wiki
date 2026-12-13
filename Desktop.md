@@ -10,6 +10,10 @@
 
 在「设置 → 外观」选择跟随系统、浅色或深色，以及云母、云母 Alt 或纯色背景。系统不支持云母时使用纯色，是否显示材质还受系统设置影响。应用使用 Per-Monitor V2 DPI 缩放，窄窗口会收拢导航栏。
 
+### 自动更新
+
+应用启动后自动检查最新正式版（Beta 不参与桌面端自动更新），也可在「设置 → 应用更新」手动检查。发现新版本时展示发布说明，确认后下载安装包并校验 SHA-256；校验通过后以静默参数运行安装程序并完成原地升级。更新元数据优先读取 GitHub，GitHub 不可达时回退 CNB（CNB Release 已镜像桌面安装包）；校验失败不会执行安装。
+
 ### 常用快捷键
 
 | 快捷键 | 操作 |
@@ -31,8 +35,10 @@ Linux 使用 Compose Desktop。下载并解压完整归档后运行 `RolithaxLau
 
 常用功能包括多节点切换、实例搜索与启停、控制台日志与命令、文件上传下载、文本配置编辑、资源与用户管理。控制台支持 Enter 发送命令、上下键浏览命令历史。
 
+启动后会自动检查最新正式版并下载、校验 Linux 归档到用户下载目录，提示解压替换；运行中的安装目录不会被自动覆盖。
+
 凭据使用 GNOME Keyring 后端保存。系统密钥库不可用时，应用会报告保存错误；先检查当前桌面会话和密钥库是否可用，不要把密钥改存为普通明文文件。
 
 自签 HTTPS 连接需要填写可信的 SHA-256 证书指纹。不同发行版的桌面与密钥库环境有差异，发行版真机兼容性应以实际测试为准。
 
-依据：[Windows v1.8.6 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/windows/README.md)、[Linux v1.8.6 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/desktop/README.md)。
+依据：[Windows v1.9.2 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/windows/README.md)、[Linux v1.9.2 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/desktop/README.md)。
