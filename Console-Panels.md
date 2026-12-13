@@ -13,7 +13,7 @@
 ## 导入社区面板
 
 1. 确认插件适用于自己的服务端类型、版本和日志语言。
-2. 在目标实例控制台导入符合 SDK 1 的 ZIP。
+2. 在实例控制台或 Schema 插件中心导入符合 `sdkVersion` 1、2 或 3 的 ZIP（v1.8.5 起支持格式 3；旧版客户端只支持对应旧格式）。
 3. 查看布局和解析结果，确认日志匹配正确。
 4. 确需操作时，再授予相应命令权限。
 
@@ -25,8 +25,8 @@
 
 ## 与 Daemon 插件的区别
 
-这里导入的是包含 JSON、XML 和 YAML 的 **ZIP 面板包**。安装到 Daemon `Plugins/` 的 **DLL 扩展插件**负责配对、图标和远端资源安装，两者不能互换。
+这里导入的是包含 JSON、XML 与 YAML 或 Lua 的 **ZIP 面板包**。安装到 Daemon `Plugins/` 的 **DLL 扩展插件**负责配对、图标和远端资源安装，两者不能互换。
 
 要编写自己的面板，阅读[控制台插件开发](https://github.com/WLudy1012/RolithaxLauncher/wiki/Plugin-Development)。
 
-依据：[控制台 SDK 使用契约](https://github.com/WLudy1012/rolithax-console-sdk#readme)、[Windows v1.8.3 控制台说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/windows/README.md)。
+依据：[控制台 SDK 使用契约](https://github.com/WLudy1012/rolithax-console-sdk#readme)、[Windows v1.8.6 控制台说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/windows/README.md)。

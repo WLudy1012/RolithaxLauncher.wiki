@@ -35,4 +35,4 @@ Linux 使用 Compose Desktop。下载并解压完整归档后运行 `RolithaxLau
 
 自签 HTTPS 连接需要填写可信的 SHA-256 证书指纹。不同发行版的桌面与密钥库环境有差异，发行版真机兼容性应以实际测试为准。
 
-依据：[Windows v1.8.3 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/windows/README.md)、[Linux v1.8.3 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/desktop/README.md)。
+依据：[Windows v1.8.6 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/windows/README.md)、[Linux v1.8.6 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/desktop/README.md)。

@@ -23,9 +23,9 @@ Rolithax Launcher 用于管理 Minecraft Java 服务器。Android 可以在手�
 
 ## 文档适用范围
 
-本轮文档以 **Launcher v1.8.3、Daemon 扩展插件 v1.2.6、控制台插件 SDK 1** 为基线，核对日期为 **2026-11-15**。平台能力并不完全相同；HarmonyOS NEXT 的完整 HAP 与真机验证仍未完成。
+本轮文档以 **Launcher v1.8.6、Daemon 扩展插件 v1.2.7、Rolithax Schema SDK 0.1.0（插件格式 1/2/3）** 为基线，核对日期为 **2026-12-12**。平台能力并不完全相同；HarmonyOS NEXT 的完整 HAP 与真机验证仍未完成。
 
-开发中的多面板支持、Android 配对原文输入与新增资源来源另见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。安装正式版后找不到这些入口时，请先核对版本，不必重装或清空数据。
+四面板接入、Android 粘贴配对原文与 Schema 插件中心已在 v1.8.5/v1.8.6 发布；仍待真机或外部环境验收的边界见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。安装正式版后找不到入口时，请先核对版本，不必重装或清空数据。
 
 ## 三种组件，分别装在哪里
 

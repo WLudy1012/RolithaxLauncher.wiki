@@ -1,11 +1,11 @@
 # 开发与构建
 
-本页提供构建入口。若要复现本文档对应的正式版，在独立克隆中检出 `v1.8.3`；若参与开发，遵循主仓库当前的协作与分支规则。
+本页提供构建入口。若要复现本文档对应的正式版，在独立克隆中检出 `v1.8.6`；若参与开发，遵循主仓库当前的协作与分支规则。
 
 ```sh
 git clone https://github.com/WLudy1012/RolithaxLauncher.git
 cd RolithaxLauncher
-git checkout v1.8.3
+git checkout v1.8.6
 ```
 
 ## 模块
@@ -42,7 +42,7 @@ $core = (Get-ChildItem .\shared\build\bin\mingwX64\releaseShared\*rolithax_core.
 dotnet publish .\windows\Rolithax.Windows.csproj -c Release -r win-x64 --self-contained -p:RolithaxCorePath="$core" -o .\windows\build\publish
 ```
 
-保留 publish 目录中的完整依赖。安装器的打包方式见 [Windows README](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/windows/README.md)。
+保留 publish 目录中的完整依赖。安装器的打包方式见 [Windows README](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/windows/README.md)。
 
 ## Linux
 
@@ -64,7 +64,7 @@ dotnet publish .\windows\Rolithax.Windows.csproj -c Release -r win-x64 --self-co
 ./gradlew -p harmony/kmp-domain prepareHarmonyNative
 ```
 
-完整 HAP、签名与真机验证步骤见[鸿蒙工程说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/harmony/README.md)。此任务成功只代表原生部分的构建结果。
+完整 HAP、签名与真机验证步骤见[鸿蒙工程说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/harmony/README.md)。此任务成功只代表原生部分的构建结果。
 
 ## 贡献与发布
 

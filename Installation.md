@@ -56,4 +56,4 @@ sha256sum RolithaxLauncher-Linux.tar.gz
 
 无后缀的 `v*` Tag 为稳定版，`-Beta` 为测试版，`-Force` 为强制更新标记。Android 的更新渠道在设置页选择，测试渠道也接收稳定版。CI 工件属于开发构建，不等于正式 Release。
 
-依据：[v1.8.3 发布说明](https://github.com/WLudy1012/RolithaxLauncher/releases/tag/v1.8.3)、[Android 构建配置](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/app/build.gradle.kts)、[Windows 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/windows/README.md)。
+依据：[v1.8.6 发布说明](https://github.com/WLudy1012/RolithaxLauncher/releases/tag/v1.8.6)、[Android 构建配置](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/app/build.gradle.kts)、[Windows 说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/windows/README.md)。

@@ -1,6 +1,6 @@
 # 连接与配对
 
-本页说明 MSLX Daemon 的连接方式。MCSL Future、MCSManager 和 Pterodactyl 的开发状态见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。
+本页说明 MSLX Daemon 的连接方式。MCSL Future、MCSManager 10 和 Pterodactyl 与 MSLX Daemon 共用「添加连接」入口，能力范围见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。
 
 ## 手动连接
 
@@ -16,7 +16,7 @@ API Key 决定可见实例与可执行操作。连接成功但列表为空时，
 
 ## 安装 Daemon 扩展插件
 
-配套插件的正式版为 [v1.2.6](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.2.6)，最低要求 **MSLX Daemon 1.7.3**，其 `MinSDKVersion` 同为 `1.7.3`。
+配套插件的正式版为 [v1.2.7](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.2.7)，最低要求 **MSLX Daemon 1.7.3**，其 `MinSDKVersion` 同为 `1.7.3`。CNB 渠道同样提供 v1.2.7 的 DLL、ZIP 与各平台 Worker 包。
 
 1. 下载 `Rolithax.Plugin.DaemonExtensions.dll`，或解压发布 ZIP。
 2. 将 DLL 放入 **Daemon 实际数据目录**下的 `Plugins/`。
@@ -35,7 +35,7 @@ API Key 决定可见实例与可执行操作。连接成功但列表为空时，
 
 配对码是一次性的，当前有效期为 120 秒。过期或已使用时重新生成，不要反复扫描同一个码。配对后签发的设备凭据有独立有效期，管理员可以在设备列表撤销。
 
-Windows v1.8.3 支持粘贴配对原文。Android 的原文输入属于后续开发能力，v1.8.3 使用扫码或手动连接。原文是以 `mslxp1:` 开头的完整内容，不要截取一部分，也不要公开发送给别人。
+Android 与 Windows 都支持粘贴配对原文（v1.8.5 起）。原文是以 `mslxp1:` 开头的完整内容，不要截取一部分，也不要公开发送给别人。
 
 ## 管理扩展 API
 
@@ -51,4 +51,4 @@ Windows v1.8.3 支持粘贴配对原文。Android 的原文输入属于后续开
 
 出现反向代理错误、HTML 登录页或证书错误时，按[连接排查顺序](https://github.com/WLudy1012/RolithaxLauncher/wiki/Troubleshooting#daemon-连接失败)处理，不要把所有错误都当作 API Key 错误。
 
-依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.2.6/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.8.3 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。
+依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.2.7/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.8.6 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。

@@ -1,82 +1,46 @@
 # 控制台插件开发
 
-控制台插件把日志转换为面板字段，也可以声明经用户确认后发送的命令。当前公开格式为 **SDK 1 声明式包**；Lua 执行与隔离尚未作为可用契约发布。
+控制台插件把日志转换为面板字段，也可以在用户确认后发送声明好的命令。当前公开的插件格式为 **`sdkVersion` 1、2、3**。格式 3 增加图片与视频、原生组合控件、版本预检、MCDR 文件动作和需要单独授权的宿主机任务，并可用 YAML 规则或 Lua 逻辑。
 
 SDK 与模板均为独立仓库：
 
-- [rolithax-console-sdk](https://github.com/WLudy1012/rolithax-console-sdk)：校验、日志回放与打包工具。
-- [rolithax-console-plugin-template](https://github.com/WLudy1012/rolithax-console-plugin-template)：Paper 示例、测试日志与 CI，可用于创建自己的仓库。
+- [rolithax-console-sdk](https://github.com/WLudy1012/rolithax-console-sdk)：Rolithax Schema SDK（工具版本 0.1.0），提供创建、校验、日志回放、动作断言、基准测试与打包命令，内置与 Launcher 相同的 C++ 解析引擎。
+- [rolithax-console-plugin-template](https://github.com/WLudy1012/rolithax-console-plugin-template)：多引擎模板与授权回归样本，可用于创建自己的仓库。
 
 使用编码代理协助开发时，可让代理读取 SDK 仓库中的 [Agent Skill](https://github.com/WLudy1012/rolithax-console-sdk/blob/main/skills/rolithax-console-plugin/SKILL.md)，再按同样的校验、回放与打包流程验证结果。
 
 ## 开始一个插件
 
-使用 JDK 17 或更新版本构建 SDK：
+优先使用 SDK CI 产出的 Windows / Linux / macOS 工具包；从源码构建需要 Rust、CMake 3.22+ 与支持 C++17 的编译器：
 
 ```sh
-git clone https://github.com/WLudy1012/rolithax-console-sdk.git
-cd rolithax-console-sdk
-./gradlew test installDist
+cargo build --locked --release
+cmake -S ../RolithaxLauncher/native/schema -B build/schema -DCMAKE_BUILD_TYPE=Release
+cmake --build build/schema --config Release --parallel
+export ROLITHAX_SCHEMA_CLI="$PWD/build/schema/rolithax-schema"
+
+rolithax-schema-sdk init paper-panel example.paper-panel
+rolithax-schema-sdk check paper-panel
+rolithax-schema-sdk replay paper-panel paper-panel/fixtures/logs.txt paper-panel/fixtures/expected.json
+rolithax-schema-sdk pack paper-panel paper-panel.zip
 ```
 
-Windows 使用 `gradlew.bat`。将 `build/install/rolithax-console-sdk/bin` 加入 PATH，或使用其中脚本的完整路径。
+Lua 模板使用 `--engine lua`，面向旧版 Launcher 时加 `--sdk-version 2`。`doctor` 会列出引擎支持的格式版本、批量回放上限与 YAML 能力。完整的命令列表与平台说明见 [SDK README](https://github.com/WLudy1012/rolithax-console-sdk#readme)。
 
-```sh
-rolithax-console-sdk init paper-panel example.paper-panel
-rolithax-console-sdk validate paper-panel
-rolithax-console-sdk replay paper-panel paper-panel/fixtures/logs.txt paper-panel/fixtures/expected.json
-rolithax-console-sdk pack paper-panel paper-panel.zip
-```
+## 包结构与兼容版本
 
-`replay` 可以核对预期字段，失败时返回非零退出码，适合用于 CI。回放始终不发送命令。
+`plugin.json` 的 `sdkVersion` 声明插件格式（1、2 或 3）。Launcher 在启用前检查声明版本：已知不兼容会阻止启用，查不到版本时由用户确认或运行管理员登记的只读检查。
 
-## 文件结构
+ZIP 根目录只包含插件清单、界面与规则（或 Lua）及声明需要的资源；媒体与原生布局约束以 SDK 的 `spec/format.md` 与官方模板为准。不要把整个仓库压缩后直接导入。
 
-```text
-paper-panel/
-├── plugin.json
-├── ui.xml
-├── rules.yaml
-└── fixtures/
-    ├── logs.txt
-    └── expected.json
-```
+## 规则与命令
 
-开发目录可以包含测试资料，最终 ZIP 根目录只包含 `plugin.json`、`ui.xml`、`rules.yaml` 三个 UTF-8 文件。不要把整个仓库压缩后直接导入。
+YAML 规则按声明顺序匹配日志并更新字段；格式 3 支持用 `exclude` 跳过匹配行、用 `capture: "boolean"` 提取开关状态。Lua 逻辑可以接收预检和操作结果。
 
-### plugin.json：身份与兼容版本
+把命令写成明确、有限的动作。需要玩家参数时使用 SDK 的玩家参数机制，不要把任意日志文本拼接进命令。第三方动作与宿主机任务需要用户授权，并在每次提交前确认准确内容；导入插件或回放日志本身不会发送命令。
 
-```json
-{
-  "id": "example.paper-panel",
-  "version": "1.0.0",
-  "sdkVersion": 1,
-  "server": "paper"
-}
-```
+## 测试与发布
 
-使用自己的命名空间；`rolithax.paper` 为内置插件保留。manifest 最大 8 KiB。完整约束见 [JSON Schema](https://github.com/WLudy1012/rolithax-console-sdk/blob/main/spec/plugin.schema.json)。
+测试样本至少包含正常事件、类似事件的聊天文本、不匹配行与截断输出。`test` 会依次运行 fixtures 本身与一级子目录中的用例，`test-actions` 断言授权、参数约束与确切的命令内容。发布时写明实际验证过的服务端版本、日志语言和宿主版本；只在 CLI 回放成功，还不能代表真实服务端日志已经兼容。
 
-### ui.xml：宿主负责渲染
-
-根节点为 `panel`，可用控件包括 `section`、`text`、`status`、`list`、`field` 和 `button`。每个控件必须有唯一 ID 与可读 label。`field` 绑定状态或输入，`action` 关联规则文件中的命令。
-
-布局最多 128 个控件、八层嵌套，文件最大 64 KiB。不要在 XML 中写平台专用窗口代码；Android 与 Windows 宿主负责主题、布局和确认交互。
-
-### rules.yaml：日志规则与命令
-
-格式是两空格缩进的 YAML 映射子集，不是通用 YAML 引擎。使用模板给出的结构：
-
-- `initial`：字段初值。
-- `rules`：按声明顺序匹配日志并更新字段。
-- `commands`：可申请授权的操作。
-
-匹配可使用 `prefix`、`suffix`、`contains`，同时声明时必须全部满足。`set` 覆盖字段，`append` 保留最近 16 项。规则文件最大 64 KiB；字段、捕获类型和命令参数的完整规则以 [SDK 文档](https://github.com/WLudy1012/rolithax-console-sdk#rulesyaml) 为准。
-
-## 命令与测试
-
-把命令写成明确、有限的动作。需要玩家参数时，使用 SDK 的玩家参数机制；不要把任意日志文本拼接进命令。第三方动作需要用户授权，并在提交前确认。
-
-测试样本至少包含正常事件、类似事件的聊天文本、不匹配行与截断输出。发布时写明实际验证过的服务端版本、日志语言和宿主版本。只在 CLI 回放成功，还不能代表真实服务端日志已经兼容。
-
-完成校验、回放和打包后，在 Launcher 的目标实例控制台导入 ZIP。热加载规则见[结构化控制台](https://github.com/WLudy1012/RolithaxLauncher/wiki/Console-Panels)。
+完成校验、回放和打包后，在实例控制台或 Schema 插件中心导入 ZIP。授权与热加载规则见[结构化控制台](https://github.com/WLudy1012/RolithaxLauncher/wiki/Console-Panels)。

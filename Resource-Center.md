@@ -1,6 +1,6 @@
 # 资源中心
 
-正式版 v1.8.3 的资源中心主要使用 Modrinth，服务端核心下载使用 MSLAPI。资源来源、资源类型和安装目标是三个不同的选择：先确认要装到哪个实例，再挑兼容版本。
+正式版 v1.8.6 的资源中心支持 Modrinth 与 CurseForge（CurseForge 搜索需要配置自己的 API Key），服务端核心下载使用 MSLAPI。资源来源、资源类型和安装目标是三个不同的选择：先确认要装到哪个实例，再挑兼容版本。筛选可跟随目标实例，也可以手动覆盖。
 
 ## 安装流程
 
@@ -21,7 +21,7 @@
 
 远端资源文件不会先下载到手机再中转。手机能访问下载源，不代表 Daemon 主机也能访问；远端下载失败时要检查主机网络和磁盘空间。
 
-Rolithax Daemon 扩展插件 v1.2.6 的远端安装接口只接受 Modrinth。不要把其他来源的项目 ID 提交给该接口。
+Rolithax Daemon 扩展插件 v1.2.7 的远端安装接口只接受 Modrinth。不要把其他来源的项目 ID 提交给该接口；CurseForge 资源当前只在本机实例安装。
 
 ## 安装失败时
 
@@ -31,6 +31,6 @@ Rolithax Daemon 扩展插件 v1.2.6 的远端安装接口只接受 Modrinth。�
 - 远端功能不可用时，到「Rolithax 中心」确认资源安装开关与账户权限。
 - 保留错误提示，必要时查看 Daemon 日志；重复操作前确认上一任务是否仍在执行。
 
-v1.8.3 的筛选行为仍有已知修正工作。手动版本/加载器筛选增强与 CurseForge Provider 属于开发中的更新，详见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。
+筛选跟随与手动覆盖、CurseForge 搜索和远端安装范围以当前版本为准；能力边界详见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。
 
-依据：[资源中心契约](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.3/develop/agent/resource-center.md)、[插件远端直装说明](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.2.6/Rolithax.Plugin.DaemonExtensions/README.md)。
+依据：[资源中心契约](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.8.6/develop/agent/resource-center.md)、[插件远端直装说明](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.2.7/Rolithax.Plugin.DaemonExtensions/README.md)。
