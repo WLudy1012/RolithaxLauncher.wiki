@@ -40,4 +40,4 @@ Java 应按核心和模组的要求选择。应用提供 Java 8、17、21、25 �
 
 出现 JVM 版本错误、停止后无法再启动或文件权限问题，见[排查指南](https://github.com/WLudy1012/RolithaxLauncher/wiki/Troubleshooting)。
 
-依据：[v1.9.2 本机引擎说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/develop/agent/local-server.md)、[存储实现](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/app/src/main/java/com/wludy/rolithax/launcher/data/localengine/LocalStorage.kt)。
+依据：[v1.9.3 本机引擎说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/develop/agent/local-server.md)、[存储实现](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/app/src/main/java/com/wludy/rolithax/launcher/data/localengine/LocalStorage.kt)。

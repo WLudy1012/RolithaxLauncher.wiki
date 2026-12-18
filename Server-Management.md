@@ -36,4 +36,4 @@ Android 在实例列表中集中展示本机与已配置 Daemon 的实例，可�
 
 各平台入口略有不同，Windows、Linux 的具体快捷键和功能见[桌面端指南](https://github.com/WLudy1012/RolithaxLauncher/wiki/Desktop)。
 
-依据：[v1.9.2 功能说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/README.md)。
+依据：[v1.9.3 功能说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/README.md)。

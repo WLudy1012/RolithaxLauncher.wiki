@@ -32,4 +32,4 @@ Daemon 的管理 API 地址与玩家连接 Minecraft 的地址是两回事。不
 - 换手机前：[备份与安全](https://github.com/WLudy1012/RolithaxLauncher/wiki/Backup-and-Security)。
 - 连接失败：[常见问题与排查](https://github.com/WLudy1012/RolithaxLauncher/wiki/Troubleshooting)。
 
-依据：[v1.9.2 使用说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/README.md)。
+依据：[v1.9.3 使用说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/README.md)。

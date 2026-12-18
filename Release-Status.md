@@ -6,7 +6,7 @@
 
 | 项目 | 版本 | 发布内容 |
 | --- | --- | --- |
-| [Rolithax Launcher](https://github.com/WLudy1012/RolithaxLauncher/releases/tag/v1.9.2) | v1.9.2 | Android APK、Windows x64 安装器、Linux x64 归档、Android JRE 与校验文件 |
+| [Rolithax Launcher](https://github.com/WLudy1012/RolithaxLauncher/releases/tag/v1.9.3) | v1.9.3 | Android APK、Windows x64 安装器、Linux x64 归档、Android JRE 与校验文件；资源中心详情页/自动决策/CurseForge/国内镜像跨平台 |
 | [Daemon 扩展插件](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.4.0) | v1.4.0 | DLL 与 ZIP（内嵌四平台 Worker），以及四个平台的独立 Worker 压缩包；新增 CurseForge 远端安装、Modrinth/CurseForge 国内镜像与跨来源依赖等价；最低 MSLX Daemon 1.7.3 |
 | [Rolithax Schema SDK](https://github.com/WLudy1012/rolithax-console-sdk) | 0.1.0（插件格式 1 / 2 / 3） | JSON 元数据、XML 布局、YAML 规则或 Lua 逻辑；校验、日志回放、动作断言与打包 |
 
@@ -22,10 +22,20 @@ SDK 的格式版本与 Launcher 的应用版本不是同一套编号。GitHub �
 | MSLX / MCSL Future / MCSManager / Pterodactyl 面板 | 支持 | 支持 | 共用共享层，待验收 | 不在当前声明范围 |
 | Rolithax Schema 插件中心 | 支持 | 支持 | 不在当前声明范围 | 不在当前声明范围 |
 | 粘贴插件配对原文 | 支持 | 支持 | 按地址与 Key 连接 | 按地址与 Key 连接 |
+| 新版资源中心（详情页/自动解析/CurseForge/镜像） | 支持（本机与远端） | 支持（远端，需插件 v1.4.0+） | 支持（远端，需插件 v1.4.0+） | 不在当前声明范围 |
 
 Windows 与 Linux 的实际系统兼容性仍应结合对应环境测试；有安装包不等于所有系统组合都已验证。
 
-## 已随 v1.9.2 发布
+## 已随 v1.9.3 发布
+
+- **资源中心跨平台重构**：Android、Windows 与 Linux 统一为详情页 + 安装清单 + 自动解析；不再手动选版本。自动选择兼容版本、递归补齐必需依赖、检测不兼容与文件名冲突并回溯旧版；跨来源等价依赖合并去重。
+- **CurseForge 与国内镜像**：全部来源并行聚合 Modrinth 与 CurseForge；CurseForge 通过 MSLAPI 公共令牌经 MCIM 镜像接入（无需个人 Key，失败回退官方）；Modrinth API 官方优先、失败回退 MCIM v2；下载优先 MCIM/MSLMC 再回退原始 CDN。
+- **远端 CurseForge**：Android 远端、Windows 与 Linux 经 Rolithax 插件 v1.4.0+ 安装 CurseForge 模组与 Modrinth 资源；插件校验元数据、依赖、摘要与主机白名单。
+- **Android 修复**：详情页主操作固定在首屏顶部；数据包按实际 `server.properties` 的 `level-name` 安装；更新下载取消竞态、核心下载主机白名单、重置 API Key 提示；单来源失败不再误报无资源，CurseForge 介绍加载失败可重试。
+- **Windows/Linux 资源中心**：支持 Modrinth/CurseForge 来源、详情页、清单、自动解析结果、确认安装与任务进度/取消；解析/安装期间锁定清单。
+- 对应版本包含 Android APK、Android JRE 归档、Windows x64 安装程序、Linux x64 归档与统一 `SHA256SUMS.txt`。
+
+## v1.9.2（历史）
 
 - **桌面端自动更新**：Windows 客户端启动时与「设置 → 应用更新」检查正式版，下载并校验 SHA-256 后静默安装；Linux 客户端自动检查并下载校验归档到下载目录，提示解压替换。GitHub 不可达时回退 CNB。
 - **CNB 桌面附件镜像**：CNB Release 现在同时提供 Windows 安装程序与 Linux 归档，并与 GitHub 的 `SHA256SUMS.txt` 校验一致。
@@ -33,7 +43,7 @@ Windows 与 Linux 的实际系统兼容性仍应结合对应环境测试；有�
 - 四种面板共用「添加连接」入口；MSLX 支持扫码、粘贴配对原文和 API Key，并显示扩展版本与兼容状态。
 - Android 与 Windows 的独立 Schema 插件中心：Git 插件源、带图标目录、完整包与本地 ZIP、版本预检、媒体与原生控件、MCDR 文件动作与宿主机任务。
 - Windows 远端管理重做：节点概览、实例工作区、标准云母与系统主题跟随；实例详情把状态和操作集中到页首。
-- 资源中心支持 Modrinth 与 CurseForge，筛选可跟随目标实例或手动覆盖。
+- 资源中心支持 Modrinth 与 CurseForge，筛选可跟随目标实例或手动覆盖（逐版本选择旧流程）。
 
 ## 插件 v1.4.0
 
@@ -41,7 +51,7 @@ Windows 与 Linux 的实际系统兼容性仍应结合对应环境测试；有�
 - Modrinth 安装元数据优先官方 v3 API，官方不可达时回退 MCIM Modrinth v2 镜像；文件与整合包 manifest 的全部下载地址优先国内镜像并回退原始 CDN。
 - 跨来源依赖按 `slug`/规范化名称等价复用：无固定版本的必需依赖可由另一来源已选项满足，固定版本与不兼容冲突仍严格阻断；空目标版本/缺少必要加载器在访问网络前拒绝。
 - 数据包世界名解析与客户端对齐：读取 `server.properties` 的 `level-name`（支持空白/`=`/`:`/注释），缺失回退 `instance.json` 与 `world`。
-- 注：公开的 **Launcher v1.9.2** 资源中心仍是旧流程；Windows/Linux 详情页、CurseForge/国内镜像与自动解析的新客户端改动尚在本地分支待发布。插件 v1.4.0 兼容旧客户端，远端 CurseForge 由新版客户端启用。
+- 插件 v1.4.0 已随 Launcher v1.9.3 启用远端 CurseForge；仍兼容使用旧流程的 v1.9.2 客户端（旧客户端仅提交 Modrinth 远端项）。
 
 ## 插件 v1.3.3
 

@@ -38,4 +38,4 @@ Android 在「设置 → 运行日志」查看或导出应用日志。提交前�
 
 需要定位连接错误时，可提供错误发生阶段、HTTP 状态码、客户端与 Daemon 版本、是否使用代理及脱敏日志。无需提供完整 API Key。
 
-依据：[v1.9.2 安全说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/develop/agent/security.md)、[备份实现](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/app/src/main/java/com/wludy/rolithax/launcher/data/BackupManager.kt)。
+依据：[v1.9.3 安全说明](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/develop/agent/security.md)、[备份实现](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/app/src/main/java/com/wludy/rolithax/launcher/data/BackupManager.kt)。

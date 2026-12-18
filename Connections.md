@@ -53,4 +53,4 @@ Android 与 Windows 都支持粘贴配对原文（v1.8.5 起）。原文是以 `
 
 出现反向代理错误、HTML 登录页或证书错误时，按[连接排查顺序](https://github.com/WLudy1012/RolithaxLauncher/wiki/Troubleshooting#daemon-连接失败)处理，不要把所有错误都当作 API Key 错误。
 
-依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.4.0/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.9.2 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。
+依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.4.0/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.9.3 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.3/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。
