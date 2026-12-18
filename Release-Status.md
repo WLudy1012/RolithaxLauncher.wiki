@@ -1,13 +1,13 @@
 # 版本与功能状态
 
-核对日期：**2026-12-13**。本页区分已发布能力、源码能力与待验证项目，避免把工作分支当成正式下载版本。
+核对日期：**2026-12-18**。本页区分已发布能力、源码能力与待验证项目，避免把工作分支当成正式下载版本。
 
 ## 已核对的公开版本
 
 | 项目 | 版本 | 发布内容 |
 | --- | --- | --- |
 | [Rolithax Launcher](https://github.com/WLudy1012/RolithaxLauncher/releases/tag/v1.9.2) | v1.9.2 | Android APK、Windows x64 安装器、Linux x64 归档、Android JRE 与校验文件 |
-| [Daemon 扩展插件](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.3.0) | v1.3.0 | DLL 与 ZIP，以及四个平台的 Worker 压缩包；最低 MSLX Daemon 1.7.3 |
+| [Daemon 扩展插件](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.3.2) | v1.3.2 | DLL 与 ZIP（内嵌四平台 Worker），以及四个平台的独立 Worker 压缩包；最低 MSLX Daemon 1.7.3 |
 | [Rolithax Schema SDK](https://github.com/WLudy1012/rolithax-console-sdk) | 0.1.0（插件格式 1 / 2 / 3） | JSON 元数据、XML 布局、YAML 规则或 Lua 逻辑；校验、日志回放、动作断言与打包 |
 
 SDK 的格式版本与 Launcher 的应用版本不是同一套编号。GitHub 与 CNB 各自构建同一 tag，产物字节与 SHA-256 不同，校验时请使用所选渠道公布的摘要。
@@ -35,10 +35,12 @@ Windows 与 Linux 的实际系统兼容性仍应结合对应环境测试；有�
 - Windows 远端管理重做：节点概览、实例工作区、标准云母与系统主题跟随；实例详情把状态和操作集中到页首。
 - 资源中心支持 Modrinth 与 CurseForge，筛选可跟随目标实例或手动覆盖。
 
-## 插件 v1.3.0
+## 插件 v1.3.2
 
 - 插件 DLL 内嵌 Windows/Linux/macOS 四平台 Worker，管理员可在「Rolithax 中心 → 宿主机 Worker」一键部署、更新、启动与停止。
 - 一键部署采用同账户兼容模式，隔离性低于独立低权限账户部署；生产环境仍建议按 Worker 文档手动安装。
+- 修复 1.3.0 一键部署启动失败：支持 Daemon 以管理员/SYSTEM/root 运行的同账户模式；插件数据目录位于 OneDrive 等重解析点时自动回退到本地应用数据目录；启动失败会显示具体原因与日志路径。
+- 修复 CNB 渠道 1.3.1 的插件程序集版本被测试重建覆盖为 `1.0.0` 的问题，1.3.2 两个渠道均为 1.3.2。
 - 配对设备规律使用插件 API 时自动续签租约（最近 2 天有活动、最近 7 天至少 2 个活跃日，到期前 7 天延长 7 天，12 小时冷却）。
 
 ## 仍需外部验收的边界
