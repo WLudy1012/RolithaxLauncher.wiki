@@ -1,13 +1,13 @@
 # 版本与功能状态
 
-核对日期：**2026-12-18**。本页区分已发布能力、源码能力与待验证项目，避免把工作分支当成正式下载版本。
+核对日期：**2026-12-19**。本页区分已发布能力、源码能力与待验证项目，避免把工作分支当成正式下载版本。
 
 ## 已核对的公开版本
 
 | 项目 | 版本 | 发布内容 |
 | --- | --- | --- |
 | [Rolithax Launcher](https://github.com/WLudy1012/RolithaxLauncher/releases/tag/v1.9.2) | v1.9.2 | Android APK、Windows x64 安装器、Linux x64 归档、Android JRE 与校验文件 |
-| [Daemon 扩展插件](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.3.3) | v1.3.3 | DLL 与 ZIP（内嵌四平台 Worker），以及四个平台的独立 Worker 压缩包；最低 MSLX Daemon 1.7.3 |
+| [Daemon 扩展插件](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.4.0) | v1.4.0 | DLL 与 ZIP（内嵌四平台 Worker），以及四个平台的独立 Worker 压缩包；新增 CurseForge 远端安装、Modrinth/CurseForge 国内镜像与跨来源依赖等价；最低 MSLX Daemon 1.7.3 |
 | [Rolithax Schema SDK](https://github.com/WLudy1012/rolithax-console-sdk) | 0.1.0（插件格式 1 / 2 / 3） | JSON 元数据、XML 布局、YAML 规则或 Lua 逻辑；校验、日志回放、动作断言与打包 |
 
 SDK 的格式版本与 Launcher 的应用版本不是同一套编号。GitHub 与 CNB 各自构建同一 tag，产物字节与 SHA-256 不同，校验时请使用所选渠道公布的摘要。
@@ -34,6 +34,14 @@ Windows 与 Linux 的实际系统兼容性仍应结合对应环境测试；有�
 - Android 与 Windows 的独立 Schema 插件中心：Git 插件源、带图标目录、完整包与本地 ZIP、版本预检、媒体与原生控件、MCDR 文件动作与宿主机任务。
 - Windows 远端管理重做：节点概览、实例工作区、标准云母与系统主题跟随；实例详情把状态和操作集中到页首。
 - 资源中心支持 Modrinth 与 CurseForge，筛选可跟随目标实例或手动覆盖。
+
+## 插件 v1.4.0
+
+- 资源中心远端直装支持 CurseForge 模组（`provider=curseforge`，仅 `mod`）：通过 MSLAPI 公共令牌经 MCIM 镜像读取元数据（失败回退官方），校验游戏版本、加载器、服务端环境、SHA-1 与依赖，并按 MCIM → MSLMC → 官方 CDN 下载候选逐项校验。
+- Modrinth 安装元数据优先官方 v3 API，官方不可达时回退 MCIM Modrinth v2 镜像；文件与整合包 manifest 的全部下载地址优先国内镜像并回退原始 CDN。
+- 跨来源依赖按 `slug`/规范化名称等价复用：无固定版本的必需依赖可由另一来源已选项满足，固定版本与不兼容冲突仍严格阻断；空目标版本/缺少必要加载器在访问网络前拒绝。
+- 数据包世界名解析与客户端对齐：读取 `server.properties` 的 `level-name`（支持空白/`=`/`:`/注释），缺失回退 `instance.json` 与 `world`。
+- 注：公开的 **Launcher v1.9.2** 资源中心仍是旧流程；Windows/Linux 详情页、CurseForge/国内镜像与自动解析的新客户端改动尚在本地分支待发布。插件 v1.4.0 兼容旧客户端，远端 CurseForge 由新版客户端启用。
 
 ## 插件 v1.3.3
 

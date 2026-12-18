@@ -16,7 +16,7 @@ API Key 决定可见实例与可执行操作。连接成功但列表为空时，
 
 ## 安装 Daemon 扩展插件
 
-配套插件的正式版为 [v1.3.3](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.3.3)，最低要求 **MSLX Daemon 1.7.3**，其 `MinSDKVersion` 同为 `1.7.3`。CNB 渠道同样提供 v1.3.3 的 DLL、ZIP 与各平台 Worker 包。
+配套插件的正式版为 [v1.4.0](https://github.com/WLudy1012/Rolithax-MSLX-plugin/releases/tag/v1.4.0)，最低要求 **MSLX Daemon 1.7.3**，其 `MinSDKVersion` 同为 `1.7.3`。CNB 渠道同样提供 v1.4.0 的 DLL、ZIP 与各平台 Worker 包。
 
 1. 下载 `Rolithax.Plugin.DaemonExtensions.dll`，或解压发布 ZIP。
 2. 将 DLL 放入 **Daemon 实际数据目录**下的 `Plugins/`。
@@ -53,4 +53,4 @@ Android 与 Windows 都支持粘贴配对原文（v1.8.5 起）。原文是以 `
 
 出现反向代理错误、HTML 登录页或证书错误时，按[连接排查顺序](https://github.com/WLudy1012/RolithaxLauncher/wiki/Troubleshooting#daemon-连接失败)处理，不要把所有错误都当作 API Key 错误。
 
-依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.3.3/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.9.2 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。
+依据：[插件安装与权限契约](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.4.0/Rolithax.Plugin.DaemonExtensions/README.md)、[Android v1.9.2 连接页](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/app/src/main/java/com/wludy/rolithax/launcher/ui/connect/ConnectScreen.kt)。
