@@ -21,7 +21,7 @@
 
 远端资源文件不会先下载到手机再中转。手机能访问下载源，不代表 Daemon 主机也能访问；远端下载失败时要检查主机网络和磁盘空间。
 
-Rolithax Daemon 扩展插件 v1.3.2 的远端安装接口只接受 Modrinth。不要把其他来源的项目 ID 提交给该接口；CurseForge 资源当前只在本机实例安装。
+Rolithax Daemon 扩展插件 v1.3.3 的远端安装接口只接受 Modrinth。不要把其他来源的项目 ID 提交给该接口；CurseForge 资源当前只在本机实例安装。
 
 ## 安装失败时
 
@@ -33,4 +33,4 @@ Rolithax Daemon 扩展插件 v1.3.2 的远端安装接口只接受 Modrinth。�
 
 筛选跟随与手动覆盖、CurseForge 搜索和远端安装范围以当前版本为准；能力边界详见[版本与功能状态](https://github.com/WLudy1012/RolithaxLauncher/wiki/Release-Status)。
 
-依据：[资源中心契约](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/develop/agent/resource-center.md)、[插件远端直装说明](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.3.2/Rolithax.Plugin.DaemonExtensions/README.md)。
+依据：[资源中心契约](https://github.com/WLudy1012/RolithaxLauncher/blob/v1.9.2/develop/agent/resource-center.md)、[插件远端直装说明](https://github.com/WLudy1012/Rolithax-MSLX-plugin/blob/v1.3.3/Rolithax.Plugin.DaemonExtensions/README.md)。
