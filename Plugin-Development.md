@@ -32,7 +32,7 @@ Lua 模板加 `--engine lua`。完整的命令、版本矩阵、控件/规则/�
 
 ## 包与兼容
 
-ZIP 根目录只包含插件清单、界面与规则（或 `business.lua`）及清单声明的 `assets/` 媒体；不要把整个仓库压缩后导入。SDK 3 的媒体可以内嵌在包内或声明为 HTTPS 外链并带大小与 SHA-256，由客户端安装时校验。SDK 1/2 包与未压缩总量限 512 KiB；SDK 3 定义加包内资产限 128 MiB，ZIP 与外链媒体合计限 128 MiB。
+ZIP 根目录只包含插件清单、界面与规则（或 `business.lua`）及清单声明的 `assets/` 媒体；不要把整个仓库压缩后导入。SDK 3 的媒体可以内嵌在包内或声明为 HTTPS 外链并带大小与 SHA-256，由客户端安装时校验。SDK 1/2 包与未压缩总量限 512 KiB；SDK 3 三项预算分别是：定义 + 全部声明资产（含外链 `size`）≤128 MiB、生成/下载 ZIP ≤128 MiB、安装时 ZIP + 外链资产 ≤128 MiB。
 
 `plugin.json` 的 `sdkVersion` 声明插件格式；客户端启用前检查声明版本，已知不兼容会阻止启用。`preflight` 是另一项功能：它在启用时核对模组/服务端插件/MCDR 组件的精确版本，规则见[结构化控制台](https://github.com/WLudy1012/RolithaxLauncher/wiki/Console-Panels)与 [Rolithax Schema 开发说明](https://github.com/WLudy1012/RolithaxLauncher/blob/main/develop/agent/rolithax-schema.md)。
 
